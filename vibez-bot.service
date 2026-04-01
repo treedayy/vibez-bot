@@ -1,0 +1,15 @@
+[Unit]
+Description=Vibez Discord Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/vibez-bot
+ExecStart=/root/vibez-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+Environment=PATH=/root/vibez-bot/venv/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target
